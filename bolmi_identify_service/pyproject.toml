@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bolmi-identify-service"
+version = "0.1.0"
+description = "Bolmi Identity Service (FastAPI + SQLAlchemy + JWT)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Bolmi" }]
+
+dependencies = [
+  # Shared library
+  "bolmi-commons[telemetry]",
+
+  # API
+  "fastapi==0.128.0",
+  "starlette==0.50.0",
+  "uvicorn[standard]==0.30.6",
+  "python-multipart==0.0.22",
+
+  # DB
+  "SQLAlchemy==2.0.34",
+  "psycopg2-binary==2.9.9",
+
+  # Auth / Security
+  "python-jose==3.3.0",
+  "cryptography==46.0.3",
+  "passlib==1.7.4",
+  "bcrypt==3.2.2",
+
+  # Validation / Settings
+  "pydantic==2.12.5",
+  "pydantic-settings==2.12.0",
+  "email-validator==2.3.0",
+
+  # Env (útil en local; en Cloud Run es opcional)
+  "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.2",
+  "httpx==0.28.1",
+  "iniconfig==2.3.0",
+  "pluggy==1.6.0",
+  "packaging==26.0",
+  "Pygments==2.19.2",
+  "ruff>=0.6",
+  "black>=24.0",
+]
+
+[tool.setuptools]
+# Tu código vive en el paquete "app"
+packages = ["app"]
+
+[tool.uv.sources]
+bolmi-commons = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../packages/bolmi_commons"]
+addopts = "-q -ra"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

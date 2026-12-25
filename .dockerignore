@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Root .dockerignore — applies when the build context is the workspace root.
+# All 11 service Dockerfiles must be built with:
+#   docker build -f <service>/Dockerfile .
+# or via compose (context: .)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Shared virtual environment (never needed inside the image)
+.venv/
+
+# Python artifacts
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.egg-info/
+**/.eggs/
+
+# Test & CI artifacts
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/coverage.xml
+**/pytest*.log
+**/pytest*.txt
+
+# Test code (not shipped in production images)
+**/tests/
+**/test_*.py
+**/*_test.py
+
+# Environment files (secrets must be injected at runtime, never baked in)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Editor / OS
+.vscode/
+.idea/
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# Docker files themselves (no need to embed)
+**/Dockerfile
+**/.dockerignore
+compose*.yml
+
+# CI / docs (not needed at runtime)
+.github/
+docs/
+**/*.md
+!packages/bolmi_commons/README.md
+**/README*
+!packages/bolmi_commons/README*
+
+# Dev / scratch files
+**/debug_*.py
+**/dump*.py
+**/dump/
+**/e2e_*.py
+**/cleanup_*.py
+**/fix_*.py
+**/gen.py
+**/run.py
+**/*.log
+**/*.txt
+!**/requirements.txt
+**/*.zip
+**/scripts/
+**/backup_*/
+**/archive/
+
+# uv lock file (not needed in image, deps pinned via requirements.txt)
+uv.lock

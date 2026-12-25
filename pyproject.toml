@@ -1,0 +1,51 @@
+# Workspace root — managed by uv
+# https://docs.astral.sh/uv/concepts/workspaces/
+#
+# Quick start:
+#   uv sync                     # install all packages & deps into a shared venv
+#   uv run pytest bolmi_rutas_service/tests/
+#
+# Manual (without uv):
+#   pip install -e packages/bolmi_commons
+#   cd <service> && pip install -r requirements.txt
+
+[tool.uv.workspace]
+members = [
+  "packages/*",
+  "bolmi_identify_service",
+  "bolmi_cert_service",
+  "bolmi_pagos_service",
+  "bolmi_rutas_service",
+  "bolmi_viajes_service",
+  "bolmi_sindicato_service",
+  "bolmi_vehiculo_service",
+  "bolmi_usuarios_service",
+  "bolmi_terminal_service",
+  "bolmi_ticketing_service",
+  "bolmi_incidencias_service",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+ignore = [
+    "B008",   # FastAPI Depends() in default args — intentional pattern
+    "E402",   # module-level imports not at top — expected in alembic env.py
+    "E701",   # multiple statements on one line — pre-existing style
+    "E722",   # bare except — pre-existing, address separately
+    "B904",   # raise without from — pre-existing, address separately
+    "F841",   # local variable unused — pre-existing
+    "F401",   # unused import — some are re-exports; removing them is dangerous
+    "E711",   # comparison to None — pre-existing
+    "E741",   # ambiguous variable name — pre-existing
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.4.0",
+]

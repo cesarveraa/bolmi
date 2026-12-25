@@ -1,0 +1,19 @@
+# bolmi-commons is a workspace dependency. Install via:
+#   uv sync              (recommended, from workspace root)
+#   pip install -e packages/bolmi_commons  (manual fallback)
+
+fastapi==0.128.0
+uvicorn==0.30.6
+SQLAlchemy==2.0.34
+psycopg2-binary==2.9.9
+pydantic==2.12.0
+pydantic-settings==2.10.0
+python-jose==3.3.0
+python-multipart==0.0.9
+email-validator==2.2.0
+starlette==0.41.2
+pytest==8.2.2
+httpx==0.27.0
+
+# Database migrations
+alembic>=1.13.0

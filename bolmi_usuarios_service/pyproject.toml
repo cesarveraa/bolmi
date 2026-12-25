@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bolmi-usuarios-service"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "bolmi-commons",
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.0",
+  "sqlalchemy>=2.0.25",
+  "psycopg2-binary>=2.9.9",
+  "python-jose[cryptography]>=3.3.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.2.0",
+  "python-dotenv>=1.0.1",
+  "alembic>=1.13.0",
+]
+
+[tool.uv.sources]
+bolmi-commons = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../packages/bolmi_commons"]
+addopts = "-q -ra"

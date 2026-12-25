@@ -1,0 +1,5 @@
+pytest>=8.0.0
+pytest-cov>=5.0.0
+httpx>=0.26.0
+passlib[bcrypt]==1.7.4
+bcrypt==3.2.2

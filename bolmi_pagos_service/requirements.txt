@@ -1,0 +1,25 @@
+# bolmi-commons is a workspace dependency. Install via:
+#   uv sync              (recommended, from workspace root)
+#   pip install -e packages/bolmi_commons  (manual fallback)
+
+fastapi==0.103.2
+uvicorn[standard]==0.30.6
+SQLAlchemy==2.0.34
+psycopg2-binary==2.9.9
+python-jose[cryptography]==3.3.0
+pydantic[email]>=2.7.0
+python-dotenv==1.0.1
+pytest==9.0.2
+httpx==0.28.1
+# OpenTelemetry — trace cross-process por `tx_id`. `instrumentation-*`
+# son auto-wrappers, no requieren cambios en cada endpoint/query. El
+# exporter elige Console por default y OTLP si `OTEL_EXPORTER_OTLP_
+# ENDPOINT` está seteado (Cloud Run sidecar o Google Cloud Trace).
+opentelemetry-api==1.27.0
+opentelemetry-sdk==1.27.0
+opentelemetry-instrumentation-fastapi==0.48b0
+opentelemetry-instrumentation-sqlalchemy==0.48b0
+opentelemetry-exporter-otlp-proto-grpc==1.27.0
+
+# Database migrations
+alembic>=1.13.0
